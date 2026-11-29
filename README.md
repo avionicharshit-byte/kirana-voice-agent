@@ -57,8 +57,10 @@ Press `Ctrl+T` in the console to type instead of speak.
 
 ## Tests
 
+The agent is tested with LiveKit simulations: full conversations judged against the expectations in `scenarios.yaml`.
+
 ```bash
-uv run pytest
+lk agent simulate text --scenarios scenarios.yaml
 ```
 
 ## What I learned
