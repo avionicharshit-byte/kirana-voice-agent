@@ -1,5 +1,5 @@
 # What it does
-- A voice assistant for a kirana shop, built on livekit agents. ita has currently 3 tools 
+- A voice assistant for a kirana shop, built on livekit agents. it currently has 3 tools
   - add item to bill
   - remove item from bill
   - read items from bill
@@ -10,6 +10,6 @@
 3. tool call didn't always come in the order i said things
 
 # How i fixed it
-1. added a guardrail check inside the add item function tool , so empty or unknowm items get refused
-2. switched the bill from a list to a dictionary , so i can remove specific quantities from items like 2 out of 5kg of rice
-3. added instructions like always use read bill , never read from memory, and never pretend a tool worked
+1. added a guardrail check inside the add item function tool, so empty or unknown items get refused
+2. switched the bill from a list to a dictionary, so i can remove specific quantities from items like 2 out of 5kg of rice
+3. added instructions like always use read bill, never read from memory, and never pretend a tool worked

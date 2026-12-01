@@ -1,6 +1,6 @@
 # Runs the scenarios in scenarios.yaml against your agent on LiveKit Cloud.
-# Simulations spend real inference, so this runs on merges to main and on demand
-# rather than on every pull request push. Run
+# Simulations spend real inference, so this only runs when you start it by hand
+# from the Actions tab, not on every push. Run
 # `lk agent simulate text --scenarios scenarios.yaml` locally while iterating.
 name: Simulations
 

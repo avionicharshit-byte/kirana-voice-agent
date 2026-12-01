@@ -47,9 +47,10 @@ All the agent code is in `src/agent.py`.
    LIVEKIT_API_KEY=...
    LIVEKIT_API_SECRET=...
    ```
-3. Install and start talking:
+3. Install, download the models, and start talking:
    ```bash
    uv sync
+   uv run python src/agent.py download-files
    lk agent console
    ```
 
@@ -65,13 +66,12 @@ lk agent simulate text --scenarios scenarios.yaml
 
 ## What I learned
 
-Three bugs I hit while building this, and how I fixed them:
+Two bugs I hit while building this, and how I fixed them:
 
 | Bug | Fix |
 |---|---|
 | The agent made an extra tool call with `"unknown"` as the item. | A guardrail inside `add_item_to_bill` refuses empty or unknown items, so the agent asks again instead. |
-| It said "removed 1 kg", but the bill never changed. The logs showed `read_bill` returning the old items while the LLM confidently claimed the removal. | Switched the bill from a list to a dictionary (item to quantity), so part of an item can be removed, like 2 kg out of 5 kg rice. |
-| The LLM answered from memory and claimed tools worked when they hadn't. | Instructions now say: always call `read_bill`, never read the bill from memory, never pretend a tool worked. |
+| It said "removed 1 kg", but the bill never changed. The logs showed `read_bill` returning the old items while the LLM confidently claimed the removal. | Switched the bill from a list to a dictionary (item to quantity), so part of an item can be removed, like 2 kg out of 5 kg rice. The instructions now also say: always call `read_bill`, never read the bill from memory, never pretend a tool worked. |
 
 The main lesson: **never trust what the LLM says it did; check the tool calls in the logs.**
 
