@@ -4,6 +4,8 @@ A voice assistant for a kirana (Indian grocery) shop. You speak your order, it a
 
 Built with [LiveKit Agents](https://docs.livekit.io/agents/) for Python, starting from the official Python starter.
 
+Watch the build and the two bugs on YouTube: [I Built a Voice AI Agent for a Kirana Shop](https://www.youtube.com/watch?v=ZmzVvFlGVqE)
+
 ## Example
 
 > **You:** 2 kilo rice and 1 kilo dal
